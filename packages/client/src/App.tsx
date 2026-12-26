@@ -1,21 +1,20 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 function App() {
-  const [message, setMessages] = useState<string>("")
+  const [message, setMessages] = useState<string>("");
 
   useEffect(() => {
     const fetchData = async () => {
-      const response = await fetch("/api/hello")
-      const data = await response.json()
-      setMessages(data.message)
-    }
-    
-    fetchData();
-  }, [])
+      const response = await fetch("/api/hello");
+      const data = await response.json();
+      setMessages(data.message);
+    };
 
-  return (
-    <p className="text-2xl font-bold">{message}</p>
-  )
+    fetchData();
+  }, []);
+
+  return <Button>Click me</Button>;
 }
 
-export default App
+export default App;
