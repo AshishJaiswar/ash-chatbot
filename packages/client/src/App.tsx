@@ -14,7 +14,7 @@ function App() {
   }, [])
 
   return (
-    <p>{message}</p>
+    <p className="text-2xl font-bold">{message}</p>
   )
 }
 
