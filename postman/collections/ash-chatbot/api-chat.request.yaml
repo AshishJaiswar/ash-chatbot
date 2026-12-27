@@ -6,7 +6,11 @@ body:
   type: json
   content: "{\r
 
-    \    \"prompt\": \"what is AI model?\"\r
+    \    \"prompt\": \"what is selenium?\",\r
+
+    \    \"conversationId\": \"9bf642e7-0ce4-4109-a6ca-3795b9b92140\"\r
+
+    \    \r
 
     }"
 order: 2000
