@@ -2,8 +2,18 @@ import express from "express";
 import type { Request, Response } from "express";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
+import z from "zod";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+const chatSchema = z.object({
+  prompt: z
+    .string()
+    .trim()
+    .min(3, "Prompt must be at least 3 characters long")
+    .max(1000, "Prompt is too long. (max 1000 characters)"),
+  conversationId: z.uuid().optional(),
+});
 
 dotenv.config();
 const app = express();
@@ -17,6 +27,12 @@ app.get("/", (req: Request, res: Response) => {
 const converstions = new Map<string, string | undefined>();
 
 app.post("/api/chat", async (req: Request, res: Response) => {
+  const parseResult = chatSchema.safeParse(req.body);
+  if (!parseResult.success) {
+    res.status(400).json({ error: parseResult.error.format() });
+    return;
+  }
+
   const { prompt, conversationId } = req.body;
 
   const ai_res = await ai.interactions.create({
