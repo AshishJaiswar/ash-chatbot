@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import ChatMessage from "./components/ChatMessage";
 import PromptInput from "./components/PromptInput";
 import axios from "axios";
+import { Bot } from "lucide-react";
 
 export interface Message {
   content: string;
@@ -46,10 +47,20 @@ function App() {
   };
 
   return (
-    <div className="flex flex-col h-screen w-1/2 mx-auto p-4">
-      <ChatMessage messages={messages} isThinking={isThinking} error={error} />
-      <PromptInput onSubmit={onFormSubmit} />
-    </div>
+    <>
+      <div className="flex flex-col h-screen w-1/2 mx-auto p-4">
+        <nav className="flex items-end">
+          <Bot color="#e7000b" size={25} />
+          <span className="ml-1 text-orange-700 font-medium">AshChat</span>
+        </nav>
+        <ChatMessage
+          messages={messages}
+          isThinking={isThinking}
+          error={error}
+        />
+        <PromptInput onSubmit={onFormSubmit} />
+      </div>
+    </>
   );
 }
 
