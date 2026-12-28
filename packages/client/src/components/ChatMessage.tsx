@@ -1,5 +1,11 @@
-import { Bubble, BubbleContent } from "./ui/bubble";
-import { Message, MessageContent } from "./ui/message";
+import { CopyIcon } from "lucide-react";
+import { Bubble, BubbleContent } from "@/components/ui/bubble";
+import { Button } from "@/components/ui/button";
+import {
+  Message,
+  MessageContent,
+  MessageFooter,
+} from "@/components/ui/message";
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -7,28 +13,44 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from "./ui/message-scroller";
+} from "@/components/ui/message-scroller";
+import type { Message as AIMessage } from "@/App";
 
-interface ChatProps {
-  id: string;
-  text: string;
-}
-
-function ChatMessage({ id, text }: ChatProps) {
+function ChatMessage({ messages }: { messages: AIMessage[] }) {
   return (
     <MessageScrollerProvider autoScroll>
       <MessageScroller>
         <MessageScrollerViewport>
           <MessageScrollerContent>
-            <MessageScrollerItem messageId={id} scrollAnchor>
-              <Message align="end">
-                <MessageContent>
-                  <Bubble align="end" variant="muted">
-                    <BubbleContent>{text}</BubbleContent>
-                  </Bubble>
-                </MessageContent>
-              </Message>
-            </MessageScrollerItem>
+            {messages.map(({ content, role }, index) => (
+              <MessageScrollerItem key={index} scrollAnchor>
+                {role === "user" && (
+                  <Message align="end">
+                    <MessageContent>
+                      <Bubble align="end" variant="muted">
+                        <BubbleContent>{content}</BubbleContent>
+                      </Bubble>
+                    </MessageContent>
+                  </Message>
+                )}
+                {role === "bot" && (
+                  <Message>
+                    <MessageContent className="gap-2">
+                      <p>{content}</p>
+                      <MessageFooter>
+                        <Button
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label="Copy"
+                        >
+                          <CopyIcon />
+                        </Button>
+                      </MessageFooter>
+                    </MessageContent>
+                  </Message>
+                )}
+              </MessageScrollerItem>
+            ))}
           </MessageScrollerContent>
         </MessageScrollerViewport>
         <MessageScrollerButton />

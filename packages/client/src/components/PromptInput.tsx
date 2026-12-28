@@ -5,27 +5,42 @@ import {
   InputGroupTextarea,
 } from "@/components/ui/input-group";
 import { ArrowUpIcon, PlusIcon } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import { useForm } from "react-hook-form";
 
-function promptInput({ onSubmit }: { onSubmit: (input: string) => void }) {
-  const [text, setText] = useState("");
+interface FormData {
+  prompt: string;
+}
+
+function PromptInput({ onSubmit }: { onSubmit: (input: string) => void }) {
   const formRef = useRef<HTMLFormElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { register, handleSubmit, reset, formState } = useForm<FormData>();
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    onSubmit(text);
-    setText("");
+  const onFormSubmit = async ({ prompt }: FormData) => {
+    reset();
+    onSubmit(prompt);
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      handleSubmit(onFormSubmit)();
+    }
   };
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit}>
+    <form ref={formRef} onSubmit={handleSubmit(onFormSubmit)}>
       <InputGroup>
         <InputGroupTextarea
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          placeholder="Ask the agent to change your code..."
+          {...register("prompt", {
+            required: true,
+            validate: (value) => value.trim().length > 0,
+          })}
+          onKeyDown={onKeyDown}
+          placeholder="Ask the AI anything..."
           className="p-3"
+          maxLength={1000}
         />
         <InputGroupAddon align="block-end">
           <InputGroupButton
@@ -42,7 +57,7 @@ function promptInput({ onSubmit }: { onSubmit: (input: string) => void }) {
             size="icon-sm"
             variant="default"
             className="ml-auto rounded-full"
-            // disabled={!canSend}
+            disabled={!formState.isValid}
             aria-label="Send"
           >
             <ArrowUpIcon />
@@ -53,4 +68,4 @@ function promptInput({ onSubmit }: { onSubmit: (input: string) => void }) {
   );
 }
 
-export default promptInput;
+export default PromptInput;
