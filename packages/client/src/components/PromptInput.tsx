@@ -44,19 +44,10 @@ function PromptInput({ onSubmit }: { onSubmit: (prompt: string) => void }) {
         />
         <InputGroupAddon align="block-end">
           <InputGroupButton
-            size="icon-sm"
-            variant="outline"
-            className="rounded-full"
-            aria-label="Attach files"
-            onClick={() => inputRef.current?.click()}
-          >
-            <PlusIcon />
-          </InputGroupButton>
-          <InputGroupButton
             type="submit"
             size="icon-sm"
             variant="default"
-            className="ml-auto rounded-full"
+            className="ml-auto rounded-full bg-orange-700 hover:bg-orange-700 cursor-pointer"
             disabled={!formState.isValid}
             aria-label="Send"
           >
