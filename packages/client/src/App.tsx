@@ -16,31 +16,38 @@ function App() {
   const conversationId = useRef<string>(crypto.randomUUID());
   const [messages, setMessages] = useState<Message[]>([]);
   const [isThinking, setIsThinking] = useState(false);
+  const [error, setError] = useState("");
 
   const onFormSubmit = async (prompt: string) => {
-    setMessages((prevMessages) => [
-      ...prevMessages,
-      { content: prompt, role: "user" },
-    ]);
+    try {
+      setError("");
+      setMessages((prevMessages) => [
+        ...prevMessages,
+        { content: prompt, role: "user" },
+      ]);
 
-    setIsThinking(true);
+      setIsThinking(true);
 
-    const { data } = await axios.post<PromptResponse>("/api/chat", {
-      prompt,
-      conversationId: conversationId.current,
-    });
+      const { data } = await axios.post<PromptResponse>("/api/chat", {
+        prompt,
+        conversationId: conversationId.current,
+      });
 
-    setMessages((prevMessages) => [
-      ...prevMessages,
-      { content: data.message, role: "bot" },
-    ]);
-
-    setIsThinking(false);
+      setMessages((prevMessages) => [
+        ...prevMessages,
+        { content: data.message, role: "bot" },
+      ]);
+    } catch (error) {
+      console.error(error);
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setIsThinking(false);
+    }
   };
 
   return (
     <div className="flex flex-col h-screen w-1/2 mx-auto p-4">
-      <ChatMessage messages={messages} isThinking={isThinking} />
+      <ChatMessage messages={messages} isThinking={isThinking} error={error} />
       <PromptInput onSubmit={onFormSubmit} />
     </div>
   );

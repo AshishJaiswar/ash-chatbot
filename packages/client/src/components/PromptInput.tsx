@@ -14,11 +14,10 @@ interface FormData {
 
 function PromptInput({ onSubmit }: { onSubmit: (prompt: string) => void }) {
   const formRef = useRef<HTMLFormElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
   const { register, handleSubmit, reset, formState } = useForm<FormData>();
 
   const onFormSubmit = async ({ prompt }: FormData) => {
-    reset();
+    reset({ prompt: "" });
     onSubmit(prompt);
   };
 
@@ -41,6 +40,7 @@ function PromptInput({ onSubmit }: { onSubmit: (prompt: string) => void }) {
           placeholder="Ask the AI anything..."
           className="p-3"
           maxLength={1000}
+          autoFocus
         />
         <InputGroupAddon align="block-end">
           <InputGroupButton

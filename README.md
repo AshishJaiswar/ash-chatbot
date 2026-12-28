@@ -41,3 +41,4 @@ AI model: [Gemini 3.5 Flash Lite](https://aistudio.google.com/docs?utm_source=go
 - Input validation
 - Error Handling
 - Loader
+- Copy to clipboard

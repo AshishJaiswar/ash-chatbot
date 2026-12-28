@@ -21,9 +21,11 @@ import Thinker from "./Thinker";
 function ChatMessage({
   messages,
   isThinking,
+  error,
 }: {
   messages: AIMessage[];
   isThinking: boolean;
+  error: string;
 }) {
   return (
     <MessageScrollerProvider autoScroll>
@@ -64,6 +66,7 @@ function ChatMessage({
               </MessageScrollerItem>
             ))}
             {isThinking && <Thinker />}
+            {error && <p className="text-red-700">{error}</p>}
           </MessageScrollerContent>
         </MessageScrollerViewport>
         <MessageScrollerButton />
