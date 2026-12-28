@@ -16,15 +16,14 @@ function App() {
   const conversationId = useRef<string>(crypto.randomUUID());
   const [messages, setMessages] = useState<Message[]>([]);
 
-  const onFormSubmit = async (input: string) => {
-    console.log(input);
+  const onFormSubmit = async (prompt: string) => {
     setMessages((prevMessages) => [
       ...prevMessages,
-      { content: input, role: "user" },
+      { content: prompt, role: "user" },
     ]);
 
     const { data } = await axios.post<PromptResponse>("/api/chat", {
-      prompt: input,
+      prompt,
       conversationId: conversationId.current,
     });
 

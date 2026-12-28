@@ -12,7 +12,7 @@ interface FormData {
   prompt: string;
 }
 
-function PromptInput({ onSubmit }: { onSubmit: (input: string) => void }) {
+function PromptInput({ onSubmit }: { onSubmit: (prompt: string) => void }) {
   const formRef = useRef<HTMLFormElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { register, handleSubmit, reset, formState } = useForm<FormData>();
@@ -30,7 +30,7 @@ function PromptInput({ onSubmit }: { onSubmit: (input: string) => void }) {
   };
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit(onFormSubmit)}>
+    <form ref={formRef} onSubmit={handleSubmit(onFormSubmit)} className="mt-4">
       <InputGroup>
         <InputGroupTextarea
           {...register("prompt", {
