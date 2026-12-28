@@ -4,19 +4,19 @@ import {
   InputGroupButton,
   InputGroupTextarea,
 } from "@/components/ui/input-group";
-import { ArrowUpIcon, PlusIcon } from "lucide-react";
+import { ArrowUpIcon } from "lucide-react";
 import { useRef } from "react";
 import { useForm } from "react-hook-form";
 
-interface FormData {
+interface ChatFormData {
   prompt: string;
 }
 
 function PromptInput({ onSubmit }: { onSubmit: (prompt: string) => void }) {
   const formRef = useRef<HTMLFormElement>(null);
-  const { register, handleSubmit, reset, formState } = useForm<FormData>();
+  const { register, handleSubmit, reset, formState } = useForm<ChatFormData>();
 
-  const onFormSubmit = async ({ prompt }: FormData) => {
+  const onFormSubmit = async ({ prompt }: ChatFormData) => {
     reset({ prompt: "" });
     onSubmit(prompt);
   };

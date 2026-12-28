@@ -1,7 +1,6 @@
 import {
   Trace,
   TraceCollapsible,
-  TraceCollapsibleContent,
   TraceCollapsibleTrigger,
   TraceIcon,
   TraceLine,
@@ -9,7 +8,7 @@ import {
 } from "@/components/ui/trace";
 import { CircleCheckIcon } from "lucide-react";
 
-function Thinker() {
+function TypingIndicator() {
   return (
     <Trace>
       <TraceCollapsible>
@@ -26,4 +25,4 @@ function Thinker() {
   );
 }
 
-export default Thinker;
+export default TypingIndicator;

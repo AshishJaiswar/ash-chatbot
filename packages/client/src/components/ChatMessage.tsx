@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/message-scroller";
 import type { Message as AIMessage } from "@/App";
 import ReactMarkdown from "react-markdown";
-import Thinker from "./Thinker";
+import TypingIndicator from "./TypingIndicator";
 
 function ChatMessage({
   messages,
@@ -65,7 +65,7 @@ function ChatMessage({
                 )}
               </MessageScrollerItem>
             ))}
-            {isThinking && <Thinker />}
+            {isThinking && <TypingIndicator />}
             {error && <p className="text-red-700">{error}</p>}
           </MessageScrollerContent>
         </MessageScrollerViewport>
