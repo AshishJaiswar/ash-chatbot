@@ -26,12 +26,12 @@ function ChatMessage({
   isThinking: boolean;
 }) {
   return (
-    <MessageScrollerProvider>
+    <MessageScrollerProvider autoScroll>
       <MessageScroller>
         <MessageScrollerViewport>
           <MessageScrollerContent>
             {messages.map(({ content, role }, index) => (
-              <MessageScrollerItem key={index}>
+              <MessageScrollerItem key={index} className="px-4">
                 {role === "user" && (
                   <Message align="end">
                     <MessageContent>
