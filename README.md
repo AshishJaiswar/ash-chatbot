@@ -42,3 +42,7 @@ AI model: [Gemini 3.5 Flash Lite](https://aistudio.google.com/docs?utm_source=go
 - Error Handling
 - Loader
 - Copy to clipboard
+
+## App Screenshot
+
+![Ash Chat](image.png)
