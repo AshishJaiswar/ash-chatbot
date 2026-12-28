@@ -16,8 +16,15 @@ import {
 } from "@/components/ui/message-scroller";
 import type { Message as AIMessage } from "@/App";
 import ReactMarkdown from "react-markdown";
+import Thinker from "./Thinker";
 
-function ChatMessage({ messages }: { messages: AIMessage[] }) {
+function ChatMessage({
+  messages,
+  isThinking,
+}: {
+  messages: AIMessage[];
+  isThinking: boolean;
+}) {
   return (
     <MessageScrollerProvider>
       <MessageScroller>
@@ -52,6 +59,7 @@ function ChatMessage({ messages }: { messages: AIMessage[] }) {
                 )}
               </MessageScrollerItem>
             ))}
+            {isThinking && <Thinker />}
           </MessageScrollerContent>
         </MessageScrollerViewport>
         <MessageScrollerButton />

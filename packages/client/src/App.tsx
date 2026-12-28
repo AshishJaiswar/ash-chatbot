@@ -15,12 +15,15 @@ interface PromptResponse {
 function App() {
   const conversationId = useRef<string>(crypto.randomUUID());
   const [messages, setMessages] = useState<Message[]>([]);
+  const [isThinking, setIsThinking] = useState(false);
 
   const onFormSubmit = async (prompt: string) => {
     setMessages((prevMessages) => [
       ...prevMessages,
       { content: prompt, role: "user" },
     ]);
+
+    setIsThinking(true);
 
     const { data } = await axios.post<PromptResponse>("/api/chat", {
       prompt,
@@ -31,11 +34,13 @@ function App() {
       ...prevMessages,
       { content: data.message, role: "bot" },
     ]);
+
+    setIsThinking(false);
   };
 
   return (
     <div className="flex flex-col h-screen w-1/2 mx-auto p-4">
-      <ChatMessage messages={messages} />
+      <ChatMessage messages={messages} isThinking={isThinking} />
       <PromptInput onSubmit={onFormSubmit} />
     </div>
   );
