@@ -1,20 +1,13 @@
-import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import ChatMessage from "./components/ChatMessage";
+import PromptInput from "./components/PromptInput";
 
 function App() {
-  const [message, setMessages] = useState<string>("");
-
-  useEffect(() => {
-    const fetchData = async () => {
-      const response = await fetch("/api/hello");
-      const data = await response.json();
-      setMessages(data.message);
-    };
-
-    fetchData();
-  }, []);
-
-  return <Button>Click me</Button>;
+  return (
+    <div className="flex flex-col h-screen w-1/2 mx-auto p-4">
+      <ChatMessage id="1" text="Hello, world!" />
+      <PromptInput onSubmit={(input) => console.log("User input:", input)} />
+    </div>
+  );
 }
 
 export default App;
