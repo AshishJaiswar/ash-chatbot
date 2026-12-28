@@ -50,6 +50,10 @@ function ChatMessage({
                           variant="ghost"
                           size="icon-sm"
                           aria-label="Copy"
+                          className="cursor-pointer"
+                          onClick={() =>
+                            content && navigator.clipboard.writeText(content)
+                          }
                         >
                           <CopyIcon />
                         </Button>
