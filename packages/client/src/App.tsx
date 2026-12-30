@@ -13,6 +13,8 @@ interface PromptResponse {
   message: string;
 }
 
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 function App() {
   const conversationId = useRef<string>(crypto.randomUUID());
   const [messages, setMessages] = useState<Message[]>([]);
@@ -29,10 +31,13 @@ function App() {
 
       setIsThinking(true);
 
-      const { data } = await axios.post<PromptResponse>("/api/chat", {
-        prompt,
-        conversationId: conversationId.current,
-      });
+      const { data } = await axios.post<PromptResponse>(
+        `${BASE_URL}/api/chat`,
+        {
+          prompt,
+          conversationId: conversationId.current,
+        },
+      );
 
       setMessages((prevMessages) => [
         ...prevMessages,
